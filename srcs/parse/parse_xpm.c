@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_xpm.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkim2 <jkim2@student.42.fr>                +#+  +:+       +#+        */
+/*   By: jkim2 <jkim2@student.42gyeongsan.kr>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 23:35:24 by jkim2             #+#    #+#             */
-/*   Updated: 2026/09/09 23:35:24 by jkim2            ###   ########.fr       */
+/*   Updated: 2026/09/11 15:05:04 by jkim2            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,9 @@ void	check_texture_file(t_game *game, const char *path)
 	if (!content)
 		error_exit_line(game, "cannot read texture file (XPM text expected)",
 			path);
-	ok = is_ascii(content) && values_are_sane(content);
+	ok = 0;
+	if (is_ascii(content))
+		ok = values_are_sane(content);
 	free(content);
 	if (!ok)
 		error_exit_line(game, "texture is not a usable XPM file", path);
