@@ -1,0 +1,8 @@
+# Repo default: store text with LF endings.
+* text=auto eol=lf
+
+# The test corpus is compared byte for byte: one case is a CRLF file, one
+# holds NUL bytes, several rely on exact trailing spaces. Git must never
+# normalise anything under maps/, or those cases stop testing what they
+# are named after.
+maps/** -text

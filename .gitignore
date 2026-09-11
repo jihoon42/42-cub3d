@@ -1,0 +1,24 @@
+# build products
+obj/
+*.o
+*.d
+*.a
+*.dylib
+cub3D
+
+# MiniLibX build products. Its sources are committed under mlx/ (same rule
+# as libft), so only what its own Makefile generates is ignored here.
+*.swiftmodule
+*.swiftdoc
+*.swiftsourceinfo
+*.abi.json
+mlx/build.log
+mlx/minilibx-linux/obj/
+mlx/minilibx-linux/Makefile.gen
+mlx/minilibx-linux/test/Makefile.gen
+mlx/minilibx-linux/test/mlx-test
+
+# editors / OS
+.vscode/
+.DS_Store
+*~
