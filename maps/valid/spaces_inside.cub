@@ -1,0 +1,15 @@
+NO ./maps/textures/north.xpm
+SO ./maps/textures/south.xpm
+WE ./maps/textures/west.xpm
+EA ./maps/textures/east.xpm
+
+F 220,100,0
+C 225,30,0
+
+1111111111
+1001111001
+1001  1001
+1001  1001
+1001111001
+10000N0001
+1111111111
