@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by jkim2, <login2>.*
+*This project has been created as part of the 42 curriculum by jkim2, sjoung.*
 
 # cub3D
 
