@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hooks.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkim2 <jkim2@student.42gyeongsan.kr>       +#+  +:+       +#+        */
+/*   By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 22:44:51 by jkim2             #+#    #+#             */
-/*   Updated: 2026/09/11 14:22:13 by jkim2            ###   ########.fr       */
+/*   Updated: 2026/09/11 18:52:32 by sjoung           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,14 @@ int	on_key_press(int key, t_game *game)
 {
 	if (key == KEY_ESC)
 		clean_exit(game, 0);
+	if (key == KEY_W)
+		move_player(game, MOVE_SPEED);
+	else if (key == KEY_S)
+		move_player(game, -MOVE_SPEED);
+	else if (key == KEY_LEFT || key == KEY_A)
+		game->player.angle -= 0.05;
+	else if (key == KEY_RIGHT || key == KEY_D)
+		game->player.angle += 0.05;
 	return (0);
 }
 

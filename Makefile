@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jkim2 <jkim2@student.42.fr>                +#+  +:+       +#+         #
+#    By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/09 22:00:00 by jkim2             #+#    #+#              #
-#    Updated: 2026/09/09 22:00:00 by jkim2            ###   ########.fr        #
+#    Updated: 2026/09/14 17:20:13 by sjoung           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,9 +62,10 @@ SRCS_COMMON := main.c error.c \
                parse/parse_file.c parse/parse_lines.c parse/parse_scene.c \
                parse/parse_element.c parse/parse_color.c parse/parse_map.c \
                parse/map_chars.c parse/validate_map.c parse/parse_utils.c \
-               parse/parse_xpm.c \
+               parse/parse_xpm.c parse/init_player.c\
                mlx/mlx_setup.c mlx/textures.c mlx/hooks.c mlx/render.c \
-               mlx/platform_$(PLATFORM).c
+               mlx/dda.c mlx/draw_column.c mlx/raycast.c mlx/move_player.c\
+               mlx/platform_$(PLATFORM).c mlx/draw_texture.c texture_utils.c
 SRCS_MAND   :=
 SRCS_BONUS  :=
 

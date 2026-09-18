@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkim2 <jkim2@student.42gyeongsan.kr>       +#+  +:+       +#+        */
+/*   By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 22:44:51 by jkim2             #+#    #+#             */
-/*   Updated: 2026/09/11 14:23:20 by jkim2            ###   ########.fr       */
+/*   Updated: 2026/09/14 17:15:17 by sjoung           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CUB3D_H
 
 # include <stdlib.h>
+# include <stdio.h>
 # include <unistd.h>
 # include <fcntl.h>
 # include <math.h>
@@ -41,7 +42,10 @@
 # define TEX_MAX_SIZE 4096
 # define XPM_MAX_COLORS 65536
 # define XPM_MAX_CPP 8
-
+# define DDA_INF 1e30
+# define FOV 1.0471975512
+# define PLAYER_RADIUS 0.2
+# define MOVE_SPEED 0.08
 /*
 ** ---------------------------------------------------------------------------
 ** Map characters
@@ -129,6 +133,49 @@ typedef struct s_img
 	int		h;
 }	t_img;
 
+typedef struct s_hit
+{
+	double	x;
+	double	y;
+	double	distance;
+	double	ray_x;
+	double	ray_y;
+	int		map_x;
+	int		map_y;
+	int		side;
+	int		line_height;
+}	t_hit;
+
+typedef struct s_texcol
+{
+	int		start;
+	int		end;
+	int		tex_x;
+	int		tex_y;
+	double	step;
+	double	pos;
+}	t_texcol;
+
+typedef struct s_dda
+{
+	double	delta_x;
+	double	delta_y;
+	double	side_x;
+	double	side_y;
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+	int		side;
+}	t_dda;
+
+typedef struct s_player
+{
+	double	x;
+	double	y;
+	double	angle;
+}	t_player;
+
 typedef struct s_map
 {
 	char	**grid;
@@ -158,13 +205,14 @@ typedef struct s_scene
 */
 typedef struct s_game
 {
-	void	*mlx;
-	void	*win;
-	t_img	frame;
-	t_map	map;
-	t_scene	scene;
-	char	**lines;
-	char	**tokens;
+	void		*mlx;
+	void		*win;
+	t_img		frame;
+	t_map		map;
+	t_player	player;
+	t_scene		scene;
+	char		**lines;
+	char		**tokens;
 }	t_game;
 
 /*
@@ -188,6 +236,7 @@ void	check_elements_complete(t_game *game, const char *map_line);
 void	set_color(t_game *game, int id, const char *value);
 void	parse_map(t_game *game, size_t start);
 void	validate_map(t_game *game);
+void	init_player(t_game *game);
 int		is_map_char(char c);
 int		is_spawn_char(char c);
 int		is_walkable(char c);
@@ -209,5 +258,16 @@ int		on_close(t_game *game);
 void	put_pixel(t_img *img, int x, int y, int color);
 int		render_frame(t_game *game);
 void	platform_release_mlx(void *mlx);
+void	draw_column(t_game *game, int x, t_hit *hit);
+t_hit	dda(t_game *game, double ray_x, double ray_y);
+void	render_raycast(t_game *game);
+void	move_player(t_game *game, double speed);
+/*
+** texture/
+*/
+t_img	*select_texture(t_game *game, t_hit *hit);
+int		get_texture_x(t_img *tex, t_hit *hit);
+int		get_texture_pixel(t_img *tex, int x, int y);
+void	draw_textured_wall(t_game *game, int x, t_hit *hit);
 
 #endif

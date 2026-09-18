@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkim2 <jkim2@student.42gyeongsan.kr>       +#+  +:+       +#+        */
+/*   By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 22:44:51 by jkim2             #+#    #+#             */
-/*   Updated: 2026/09/11 14:22:23 by jkim2            ###   ########.fr       */
+/*   Updated: 2026/09/11 17:42:15 by sjoung           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ int	render_frame(t_game *game)
 		}
 		y++;
 	}
+	render_raycast(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->frame.ptr, 0, 0);
 	return (0);
 }

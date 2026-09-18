@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkim2 <jkim2@student.42gyeongsan.kr>       +#+  +:+       +#+        */
+/*   By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 22:44:51 by jkim2             #+#    #+#             */
-/*   Updated: 2026/09/11 14:22:09 by jkim2            ###   ########.fr       */
+/*   Updated: 2026/09/11 18:13:26 by sjoung           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ int	main(int argc, char **argv)
 	if (argc != 2)
 		error_exit(&game, "usage: ./cub3D <scene.cub>");
 	parse_scene_file(&game, argv[1]);
+	init_player(&game);
 	init_mlx(&game);
 	load_textures(&game);
 	open_window(&game);
