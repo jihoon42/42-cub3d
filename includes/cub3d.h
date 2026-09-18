@@ -6,7 +6,7 @@
 /*   By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/09 22:44:51 by jkim2             #+#    #+#             */
-/*   Updated: 2026/09/14 17:15:17 by sjoung           ###   ########.fr       */
+/*   Updated: 2026/09/18 13:52:05 by sjoung           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -258,7 +258,6 @@ int		on_close(t_game *game);
 void	put_pixel(t_img *img, int x, int y, int color);
 int		render_frame(t_game *game);
 void	platform_release_mlx(void *mlx);
-void	draw_column(t_game *game, int x, t_hit *hit);
 t_hit	dda(t_game *game, double ray_x, double ray_y);
 void	render_raycast(t_game *game);
 void	move_player(t_game *game, double speed);

@@ -6,7 +6,7 @@
 #    By: sjoung <sjoung@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/09 22:00:00 by jkim2             #+#    #+#              #
-#    Updated: 2026/09/14 17:20:13 by sjoung           ###   ########.fr        #
+#    Updated: 2026/09/18 13:53:34 by sjoung           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -64,8 +64,8 @@ SRCS_COMMON := main.c error.c \
                parse/map_chars.c parse/validate_map.c parse/parse_utils.c \
                parse/parse_xpm.c parse/init_player.c\
                mlx/mlx_setup.c mlx/textures.c mlx/hooks.c mlx/render.c \
-               mlx/dda.c mlx/draw_column.c mlx/raycast.c mlx/move_player.c\
-               mlx/platform_$(PLATFORM).c mlx/draw_texture.c texture_utils.c
+               mlx/dda.c mlx/raycast.c mlx/move_player.c texture_utils.c \
+               mlx/platform_$(PLATFORM).c mlx/draw_texture.c
 SRCS_MAND   :=
 SRCS_BONUS  :=
 
