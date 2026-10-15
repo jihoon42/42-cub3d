@@ -70,3 +70,14 @@ tests.
 - 42 MiniLibX documentation: https://harm-smits.github.io/42docs/libs/minilibx
 - Wolfenstein 3D (id Software, 1992) as the reference game
 - The 42 cub3D subject (v12.0)
+
+### AI usage
+
+For parsing and setup, we made the design decisions and Claude (Anthropic)
+helped implement them: the `.cub` parser and validation, the Makefile and
+the MiniLibX setup, along with the test maps, their runner script and the
+wall textures. We reviewed and tested the result.
+
+Before submitting, Claude also checked the project against the subject;
+the issues it found (A/D strafing, wall texture orientation) were fixed.
+It also helped word this README.
