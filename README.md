@@ -154,10 +154,11 @@ never skip a cell. Moving along the ray by $t$ changes $x$ by $t\,r_x$, so two
 consecutive vertical grid lines ($x$ = integer) are
 
 $$
-\texttt{delta\_x} = \frac{1}{|r_x|}
+\Delta t_x = \frac{1}{|r_x|}
 $$
 
-apart in $t$, and two horizontal grid lines are `delta_y` $= 1/|r_y|$ apart.
+apart in $t$; this is `delta_x` in the code. In the same way, two horizontal
+grid lines are $\Delta t_y = 1/|r_y|$ apart, which is `delta_y`.
 A component equal to zero gets a huge value (`DDA_INF`) so that axis is never
 chosen. `init_step` computes `side_x` and `side_y`, the values of $t$ at
 which the ray meets the *first* vertical and the *first* horizontal grid line
@@ -203,14 +204,14 @@ this is the line `hit.distance *= cos(ray_angle - game->player.angle)`.
 
 The wall is one unit tall. By similar triangles, a segment of height 1 at
 depth $\text{perp}$ has, on a screen placed at depth 1, height
-$1/\text{perp}$; scaled to the window this gives
+$1/\text{perp}$; scaled to the window this gives the wall height in pixels,
 
 $$
-\texttt{line\_height} = \frac{H}{\text{perp}} ,
+h_{\text{wall}} = \frac{H}{\text{perp}} ,
 $$
 
-centred vertically: the column runs from `(WIN_H - line_height) / 2` for
-`line_height` pixels (`set_draw_range`), clamped to the window. Before the
+which is `line_height` in the code. The column is centred vertically: it
+runs from `(WIN_H - line_height) / 2` for `line_height` pixels (`set_draw_range`), clamped to the window. Before the
 walls are drawn, `render_frame` fills the top half of the frame with the
 ceiling color and the bottom half with the floor color, so whatever a wall
 column does not cover already has the right color.
