@@ -41,15 +41,13 @@ static int	can_move(t_game *game, double x, double y)
 	return (1);
 }
 
-void	move_player(t_game *game, double speed)
+void	move_player(t_game *game, double angle)
 {
 	double	new_x;
 	double	new_y;
 
-	new_x = game->player.x
-		+ cos(game->player.angle) * speed;
-	new_y = game->player.y
-		+ sin(game->player.angle) * speed;
+	new_x = game->player.x + cos(angle) * MOVE_SPEED;
+	new_y = game->player.y + sin(angle) * MOVE_SPEED;
 	if (can_move(game, new_x, game->player.y))
 		game->player.x = new_x;
 	if (can_move(game, game->player.x, new_y))

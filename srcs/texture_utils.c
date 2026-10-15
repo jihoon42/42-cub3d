@@ -17,12 +17,12 @@ t_img	*select_texture(t_game *game, t_hit *hit)
 	if (hit->side == 0)
 	{
 		if (hit->ray_x > 0)
-			return (&game->scene.tex[TEX_WE]);
-		return (&game->scene.tex[TEX_EA]);
+			return (&game->scene.tex[TEX_EA]);
+		return (&game->scene.tex[TEX_WE]);
 	}
 	if (hit->ray_y > 0)
-		return (&game->scene.tex[TEX_NO]);
-	return (&game->scene.tex[TEX_SO]);
+		return (&game->scene.tex[TEX_SO]);
+	return (&game->scene.tex[TEX_NO]);
 }
 
 static double	get_wall_pos(t_hit *hit)
@@ -48,9 +48,9 @@ int	get_texture_x(t_img *tex, t_hit *hit)
 
 	wall_pos = get_wall_pos(hit);
 	tex_x = (int)(wall_pos * tex->w);
-	if (hit->side == 0 && hit->ray_x > 0)
+	if (hit->side == 0 && hit->ray_x < 0)
 		tex_x = tex->w - tex_x - 1;
-	if (hit->side == 1 && hit->ray_y < 0)
+	if (hit->side == 1 && hit->ray_y > 0)
 		tex_x = tex->w - tex_x - 1;
 	return (tex_x);
 }

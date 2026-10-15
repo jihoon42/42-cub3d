@@ -260,7 +260,7 @@ int		render_frame(t_game *game);
 void	platform_release_mlx(void *mlx);
 t_hit	dda(t_game *game, double ray_x, double ray_y);
 void	render_raycast(t_game *game);
-void	move_player(t_game *game, double speed);
+void	move_player(t_game *game, double angle);
 /*
 ** texture/
 */

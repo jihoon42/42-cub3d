@@ -17,12 +17,16 @@ int	on_key_press(int key, t_game *game)
 	if (key == KEY_ESC)
 		clean_exit(game, 0);
 	if (key == KEY_W)
-		move_player(game, MOVE_SPEED);
+		move_player(game, game->player.angle);
 	else if (key == KEY_S)
-		move_player(game, -MOVE_SPEED);
-	else if (key == KEY_LEFT || key == KEY_A)
+		move_player(game, game->player.angle + M_PI);
+	else if (key == KEY_A)
+		move_player(game, game->player.angle - M_PI / 2.0);
+	else if (key == KEY_D)
+		move_player(game, game->player.angle + M_PI / 2.0);
+	else if (key == KEY_LEFT)
 		game->player.angle -= 0.05;
-	else if (key == KEY_RIGHT || key == KEY_D)
+	else if (key == KEY_RIGHT)
 		game->player.angle += 0.05;
 	return (0);
 }
