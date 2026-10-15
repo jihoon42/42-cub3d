@@ -37,14 +37,6 @@ int	on_close(t_game *game)
 	return (0);
 }
 
-/*
-** ESC and the window's red cross both exit cleanly. render_frame() is
-** registered as the loop hook, so it runs continuously; the engine can
-** either keep that (redraw every frame, needed for animations or mouse
-** look) or replace it with redraw-on-input. Movement keys are not handled
-** here on purpose: how keys are tracked (press/release state array or
-** direct handling) is an engine decision.
-*/
 void	setup_hooks(t_game *game)
 {
 	mlx_hook(game->win, EV_KEY_PRESS, MASK_KEY_PRESS, on_key_press, game);

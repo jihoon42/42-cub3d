@@ -29,8 +29,6 @@ static void	load_one(t_game *game, t_img *img, char *path)
 /*
 ** Turns the four validated paths into MiniLibX images. Needs mlx_init()
 ** first, which is why this runs after the parser instead of inside it.
-** After this, tex[i].addr can be sampled directly: the pixel (x, y) of
-** texture i is the unsigned int at addr + y * line_len + x * (bpp / 8).
 */
 void	load_textures(t_game *game)
 {

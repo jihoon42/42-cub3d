@@ -14,7 +14,7 @@
 
 /*
 ** These four predicates are the only code that assigns a meaning to a map
-** character. Everything else (parsing, validation, later the engine) asks
+** character. Everything else (parsing, validation, the raycaster) asks
 ** them instead of comparing against '0' or '1' directly, so that a bonus
 ** symbol (door, sprite...) is introduced by editing this file and
 ** MAP_CHARS only.

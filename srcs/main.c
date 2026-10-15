@@ -12,15 +12,6 @@
 
 #include "cub3d.h"
 
-/*
-** Program flow. Every step either succeeds or calls error_exit(), which
-** prints "Error\n<message>", frees everything allocated so far and exits.
-**   1. parse_scene_file : read + validate the .cub file into game.map/scene
-**   2. init_mlx         : mlx_init (needed before textures can be loaded)
-**   3. load_textures    : XPM files -> game.scene.tex[] (fails on bad XPM)
-**   4. open_window      : window + frame image
-**   5. setup_hooks      : ESC, window close, render_frame every loop turn
-*/
 int	main(int argc, char **argv)
 {
 	t_game	game;

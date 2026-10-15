@@ -53,10 +53,8 @@ CPPFLAGS    := -I$(INC_DIR) -I$(INC_DIR)/$(PLATFORM) -I$(LIBFT_DIR) \
 LDLIBS      := -L$(LIBFT_DIR) -lft $(MLX_LINK) -lm
 
 # ---------------------------------------------------------------------------
-# Sources. SRCS_COMMON is shared by the mandatory and bonus builds.
-# SRCS_MAND / SRCS_BONUS hold the files that differ between the two: when a
-# mandatory file needs a bonus variant, add "<name>_bonus.c" to SRCS_BONUS
-# and move the mandatory one from SRCS_COMMON to SRCS_MAND.
+# Sources. SRCS_COMMON is shared by the mandatory and bonus builds;
+# SRCS_MAND / SRCS_BONUS hold the files that differ between the two.
 # ---------------------------------------------------------------------------
 SRCS_COMMON := main.c error.c \
                parse/parse_file.c parse/parse_lines.c parse/parse_scene.c \

@@ -52,9 +52,6 @@
 ** ---------------------------------------------------------------------------
 ** MAP_CHARS   : every character allowed inside the map block.
 ** SPAWN_CHARS : the player start characters (exactly one must appear).
-** The predicates in srcs/parse/map_chars.c are the ONLY code that knows
-** what a character means. Bonus symbols (doors, sprites, ...) are added
-** there, and nowhere else.
 */
 # define MAP_CHARS "01NSEW "
 # define SPAWN_CHARS "NSEW"
@@ -97,7 +94,7 @@ typedef enum e_line_kind
 
 /*
 ** ---------------------------------------------------------------------------
-** Data contract between the parser and the engine
+** Data structures
 ** ---------------------------------------------------------------------------
 ** t_img   : one MiniLibX image. addr/bpp/line_len/endian come from
 **           mlx_get_data_addr(); w/h are the pixel size.
@@ -107,8 +104,6 @@ typedef enum e_line_kind
 **           is NULL. Row 0 is the first map line of the file, so y grows
 **           downwards, x grows to the right. spawn_x/spawn_y is the cell of
 **           the player start, spawn_dir is its character ('N','S','E','W').
-**           The engine converts spawn_dir into its own dir/plane vectors:
-**           that convention belongs to the raycaster, not to the parser.
 **
 ** t_scene : tex[] are loaded textures (never NULL after load_textures()),
 **           floor_color/ceil_color are packed 0x00RRGGBB colors.
@@ -200,8 +195,6 @@ typedef struct s_scene
 ** MiniLibX handles (frame is the WIN_W x WIN_H image drawn each frame).
 ** lines/tokens are temporary parser storage: keeping them here lets
 ** cleanup() free them on any error path without extra bookkeeping.
-** Engine state (player position, direction, camera plane, key states...)
-** is meant to be added here by the raycasting side.
 */
 typedef struct s_game
 {

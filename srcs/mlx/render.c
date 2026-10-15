@@ -26,11 +26,6 @@ void	put_pixel(t_img *img, int x, int y, int color)
 	*(unsigned int *)dst = (unsigned int)color;
 }
 
-/*
-** Placeholder frame: ceiling color on the top half, floor color on the
-** bottom half, then the image is pushed to the window. This is the hook
-** the raycaster takes over: draw the frame into game->frame, then push it.
-*/
 int	render_frame(t_game *game)
 {
 	int	x;

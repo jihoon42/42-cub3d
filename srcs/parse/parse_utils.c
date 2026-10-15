@@ -53,9 +53,8 @@ static int	match_key(const char *s, const char *key)
 }
 
 /*
-** Single place that knows the element identifiers. Returns a t_elem_id or
-** -1. New identifiers (bonus: door texture, ...) are added here, with a
-** matching entry in t_elem_id and a handler in parse_element().
+** Single place that knows the element identifiers: returns a t_elem_id,
+** or -1 when s does not start with one.
 */
 int	element_id(const char *s)
 {

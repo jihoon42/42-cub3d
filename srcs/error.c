@@ -31,8 +31,7 @@ static void	destroy_images(t_game *game)
 
 /*
 ** Releases everything t_game may own, in any state: safe to call after a
-** failure at any step of main(), and safe to call twice. Anything the
-** engine allocates later must be released here as well.
+** failure at any step of main(), and safe to call twice.
 */
 void	cleanup(t_game *game)
 {
